@@ -12,11 +12,11 @@ import type { MeSummary, MyMembership } from "@/types/me"
 /*
  * 내 동호회 (/me) = 로그인·온보딩 뒤 첫 화면 (DECIDE-23, 02 전체 흐름의 "동호회 선택")
  *  - 소속이 하나여도 자동으로 들어가지 않고 항상 목록을 보여 준다. 마지막으로 들어간 동호회는 맨 위
- *  - 활동 중 → 회원용 동호회 내부(/me/clubs/[slug]). 가입 승인 대기 → 들어갈 수 없고 공개 홈페이지만
+ *  - 활동 중 → 회원용 동호회 내부(/club/[slug]). 가입 승인 대기 → 들어갈 수 없고 공개 홈페이지만
  *  - 소속 없음 → 동호회 만들기 · 초대 링크로 가입 · 동호회 찾아보기 (14 웹 폴더 구조)
  *  - 02 뒤로가기 표: 로그인 뒤 공통 시작점이라 뒤로가기 없음
  * TEMP: 목업 확인용으로 ?state=empty 이면 소속 없는 상태를 보여 준다. API가 생기면 지운다
- * TODO: /me/clubs/[slug] 내부 홈은 아직 없다
+ * TODO: /club/[slug] 내부 홈은 아직 없다
  */
 export const metadata: Metadata = { title: "내 동호회" }
 

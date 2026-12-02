@@ -62,10 +62,23 @@ tags:
 ```json
 {
   "id": "clb_hanbit",
-  "name": "한빛 배드민턴",
-  "slug": "hanbit-badminton",
+  "name": "한빛 배드민턴", // 한글 이름. 최대 20자, 다른 동호회와 같아도 된다 (DECIDE-24)
+  "englishName": "Hanbit Badminton", // 화면용 영어 이름. 입력 그대로(띄어쓰기·대소문자 유지), 최대 30자 (UNDEF-60)
+  "slug": "hanbit-badminton", // 공개 주소. englishName을 정규화(trim → 소문자 → 공백을 -)해 만든다. 다른 동호회와 겹칠 수 없다
   "visibility": "public",
   "summary": "즐겁고 안전하게 운동하는 배드민턴 동호회",
+  "venue": {
+    // 체육관 위치. 카카오 장소 검색 결과를 저장한다 (DECIDE-20). 다른 동호회와 같아도 된다
+    "name": "성동구민종합체육센터",
+    "address": "서울특별시 성동구 고산자로 270", // [위치 복사]는 주소만 복사
+    "location": { "lat": 37.5634, "lng": 127.0369 }, // WGS84 좌표
+    "region": {
+      // 좌표 → 법정동코드. 시·도 2자리, 시·군·구 5자리 (lib/regions.ts와 같은 체계)
+      "sidoCode": "11",
+      "sigunguCode": "11200"
+    }
+  },
+  "initialSetupCompleted": false, // 개설 직후 초기 세팅을 마쳤는지. false면 admin을 /club/[slug]/manage/setup으로 보낸다 (18, UNDEF-55)
   "recruitment": {
     // 정식 동호회 가입 신청을 받는지 여부
     "membership": {
@@ -76,13 +89,18 @@ tags:
       "isOpen": true
     }
   },
-  "contact": {
-    "type": "kakao_channel",
-    "value": "https://pf.kakao.com/example"
+  "helpContact": {
+    // 가입·앱 사용 도움 연락처. 운영진이 공개에 동의한 전화 또는 이메일 하나. 없으면 null (02 가입·앱 사용 도움 연락처)
+    // 카카오톡 채널은 받지 않는다. 필요하면 운영진이 공지사항에 쓴다
+    "method": "email", // phone / email
+    "value": "help@example.com"
   },
   "createdAt": "2026-11-06T10:00:00+09:00"
 }
 ```
+
+- 검색 카드(`ClubSearchItem`)의 `venueName`·`venueAddress`·`venueLocation`·`region`은 이 `venue`에서 만든다. 화면용 카드에는 지역 이름(`sidoName`·`sigunguName`)도 함께 붙여 보낸다.
+- 로고는 보류(UNDEF-56)라 필드를 두지 않는다.
 
 - `membership.isOpen`과 `guest.isOpen`은 서로 영향을 주지 않는다. 가입 모집을 마감해도 게스트는 받을 수 있고, 반대로 가입은 받되 게스트 신청은 닫을 수 있다.
 - 공개 동호회 카드와 홈페이지에서는 두 상태를 각각 `가입 모집 중/마감`, `게스트 신청 가능`으로 표시한다.

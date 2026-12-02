@@ -17,7 +17,9 @@ paths:
 ## 주소와 route group (DECIDE-23)
 - `(public)`: 로그인 없이 공개 (`/clubs/[clubSlug]/…` 동호회 홈페이지)
 - `(onboarding)`: `/onboarding`
-- `(member)`: 로그인 필요 (`/clubs` 찾아보기, `/me/…`)
+- `(member)`: 로그인 필요 (`/clubs` 찾아보기, `/clubs/new` 개설, `/me/…` "나"의 화면, `/club/[clubSlug]/…` 회원용 동호회 내부·운영진)
+- `/clubs/`(복수) = 공개 홈페이지, `/club/`(단수) = 로그인 필요한 동호회 내부. 둘을 섞지 않는다 (2026-12-03 수정)
+- 데이터는 공용, 화면은 관점별이다 (14 "데이터는 공용, 화면은 관점별"). 새 화면 주소는 "누구 입장에서 보는가"로 정한다: 나 → `/me`, 그 동호회 안 → `/club/[slug]`, 바깥 방문자 → `/clubs/[slug]`. 관점별 가공 함수는 `features/me/` · `features/club/` · `features/club-site/`에 두고, 데이터 모양(`types/`)은 함께 쓴다
 - route group은 코드를 나누는 묶음일 뿐 권한을 주지 않는다. 권한은 서버에서 다시 확인한다
 - `/me`는 항상 목록이다. 마지막으로 본 동호회로 자동 진입하지 않는다
 - 돌아갈 주소(`next`)는 `/`로 시작하고 `//`가 아닌 사이트 안 상대 경로만 허용한다

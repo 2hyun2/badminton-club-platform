@@ -18,7 +18,7 @@ export function sortMyMemberships(memberships: MyMembership[], lastSelectedClubS
   return [...memberships].sort((a, b) => rank(a) - rank(b))
 }
 
-/** 회원용 동호회 내부 주소 (DECIDE-23) */
+/** 회원용 동호회 내부 주소 (DECIDE-23, 2026-12-03 수정: /me/clubs → /club). 공개 홈페이지 /clubs/[slug]와 다르다 */
 export function myClubPath(clubSlug: string, path = "") {
-  return `/me/clubs/${clubSlug}${path}`
+  return `/club/${clubSlug}${path}`
 }
